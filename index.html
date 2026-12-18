@@ -211,7 +211,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </style>
 <div class="low">
   <section class="panel">
-    <div class="bh"><h2 class="d">Bosses still standing</h2><p class="rule">Ranked by the odds each one ends us this century. Hover for the numbers, click for the full story.</p></div>
+    <div class="bh"><h2 class="d">Bosses still standing</h2><p class="rule">Ranked by the odds each one ends us this century. <span class="hm">Hover for the numbers, click for the full story.</span><span class="tm">Tap one for the numbers and the full story.</span></p></div>
     <div id="bosses"></div>
   </section>
 
@@ -410,6 +410,12 @@ dialog::backdrop{background:color-mix(in srgb,var(--c0) 84%,transparent)}
 .dg p{font-size:19px}
 .dg p.rule{font-size:17px}
 @media (max-width:720px){.r2{grid-template-columns:1fr}.dg .c2{columns:1}.dg ul.pp,.dg ul.ld{grid-auto-flow:row}.dn{font-size:21px}.fx{font-size:23px}.r2.tc,.r2.td{grid-template-columns:1fr}}
+/* Touch screens only (phones, tablets). Nothing in this block applies where a mouse can hover, so the desktop page is unchanged.
+   Stats and bosses show the bar only, and a tap opens the detail. In the detail, "The numbers" comes first. Progress report rows get air. */
+.tm{display:none}
+@media (hover:none){.hm{display:none}.tm{display:inline}.stat .dt,.boss .dt{display:none}.col,.stage.all .col{gap:26px}}
+@media (hover:none) and (max-width:720px){.dg>.r2:first-child{gap:34px}.dg>.r2:first-child>div{display:contents}.dg>.r2:first-child>div>section:first-child{order:-1}}
+@media (hover:none) and (max-width:520px){.feed{gap:20px}}
 </style>
 <section class="panel life">
   <h2 class="d">Humanity cam <span id="unlock"></span></h2>
